@@ -64,6 +64,10 @@ export function ProductOffer({
         <div className="mt-3">
           <p className="font-headline-md text-headline-md text-primary">
             {formatProductPrice(shownPrice)}
+            {/* "$" solo es ambiguo para Google (lo lee como dólares): aclarar la moneda. */}
+            <span className="ml-1 font-label-caps text-label-caps text-on-surface-variant">
+              ARS
+            </span>
           </p>
           {pack ? (
             <>

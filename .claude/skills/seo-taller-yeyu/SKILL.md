@@ -30,12 +30,13 @@ Dominio de producción: `https://talleryeyu.com`. Existe `src/app/google50a02f62
 - `alt` descriptivo en fotos de producto (tarjetas, detalle, destacados) y en la imagen de "proceso" de la home. Los fondos decorativos conservan `alt=""` a propósito.
 - JSON-LD: `Organization`+`Store` (sameAs, areaServed, slogan), `WebSite`, `Product` con `Offer`/`AggregateOffer` (juntando precio, variantes, packs y precios por cantidad) y `priceValidUntil`, breadcrumbs, `CollectionPage`.
 - JSON-LD del sitio movido del layout raíz al de `(home)` (no se repite en admin).
+- Páginas de categoría indexables `/galeria/[categoria]` (`src/app/(home)/galeria/[categoria]/page.tsx`), con textos en `src/features/products/lib/category-pages.ts`, JSON-LD `getCategoryJsonLd`, sitemap (solo categorías con productos) y enlaces desde los filtros de galería y la home. Los filtros `?categoria=&topic=` siguen con canonical a `/galeria`. Páginas por temática `/galeria/[categoria]/[tema]` (solo con 2 o más productos, `MIN_TOPIC_PAGE_PRODUCTS`; textos propios en `topicIntros` de `category-pages.ts`, el resto usa plantilla). Pendiente: revisar los textos con el taller.
 
 ## Pendiente, por prioridad
 
 ### Media
 5. **Home con poco texto.** El `h1` es solo "Taller Yeyu" en `sr-only`. Poner un `h1` visible con servicio y lugar (ej. "Souvenirs y regalos personalizados en madera, corte láser") y mover "Taller Yeyu" al logo. Agregar sección de **preguntas frecuentes** (envíos, plazos, personalización, pago) con JSON-LD `FAQPage`.
-6. **Páginas por categoría indexables** (`/galeria/souvenirs-y-eventos`, etc.). Hoy las categorías son filtros por query, que Google no indexa. Es la mayor oportunidad de tráfico orgánico. Cada una con `h1`, texto introductorio propio, metadata propia, entrada en el sitemap y breadcrumb. Categorías en `src/types/product.ts` (`catalogCategories`).
+6. ~~Páginas por categoría indexables~~ (hecho, incluye temáticas).
 7. **Descripción de galería duplicada** en `galeria/page.tsx` y `json-ld.tsx` (`getGalleryJsonLd`). Unificar en una sola constante.
 8. **Imagen social del producto** (`productShareImage` en `src/features/products/lib/product-url.ts`): declara siempre 1200×630 y `image/png`. Usar tamaño y tipo reales, o generar con `opengraph-image`.
 9. **Redirecciones 301** cuando se renombra o borra un producto, hacia la galería o su categoría (hoy cae en el 404 de `producto/[slug]/not-found.tsx`).

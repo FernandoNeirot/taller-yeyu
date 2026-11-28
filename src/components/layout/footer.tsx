@@ -1,7 +1,10 @@
+import Link from "next/link";
+import { categoryPageHref } from "@/features/products/lib/category-pages";
 import {
   buildWhatsAppLink,
   getWhatsAppPhoneNumber,
 } from "@/lib/whatsapp";
+import { catalogCategories } from "@/types/product";
 import { Logo } from "./logo";
 
 const socialLinks = [
@@ -10,7 +13,7 @@ const socialLinks = [
     href: "https://www.instagram.com/taller.yeyu/",
   },
   {
-    label: "WhatsApp",
+    label: "WhatsApp +54 11 3900 9696",
     href: buildWhatsAppLink({ phoneNumber: getWhatsAppPhoneNumber() }),
   },
 ];
@@ -39,6 +42,20 @@ export function Footer() {
           © 2026 Taller Yeyu. Carpintería de Corazón.
         </div>
       </div>
+      <nav
+        aria-label="Categorías"
+        className="max-w-7xl mx-auto mt-lg flex flex-wrap justify-center gap-x-lg gap-y-2 border-t border-outline-variant pt-md"
+      >
+        {catalogCategories.map((category) => (
+          <Link
+            key={category.id}
+            href={categoryPageHref(category.id)}
+            className="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+          >
+            {category.label}
+          </Link>
+        ))}
+      </nav>
     </footer>
   );
 }

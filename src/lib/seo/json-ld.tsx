@@ -76,6 +76,75 @@ export function getSiteJsonLd() {
   };
 }
 
+export function getCategoryJsonLd(
+  category: {
+    name: string;
+    description: string;
+    path: string;
+    /** Página de categoría padre, para el breadcrumb de una temática. */
+    parent?: { name: string; path: string };
+  },
+  products: { title: string; description: string; image: string; slug: string }[],
+) {
+  const url = getSiteUrl();
+  const pageUrl = absoluteUrl(category.path);
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Inicio", item: url },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Galería",
+            item: absoluteUrl("/galeria"),
+          },
+          ...(category.parent
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: category.parent.name,
+                  item: absoluteUrl(category.parent.path),
+                },
+              ]
+            : []),
+          {
+            "@type": "ListItem",
+            position: category.parent ? 4 : 3,
+            name: category.name,
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: `${category.name} | ${siteConfig.name}`,
+        description: category.description,
+        inLanguage: siteConfig.language,
+        isPartOf: { "@id": `${url}/#website` },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: products.length,
+          itemListElement: products.map((product, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            url: productUrl(product.slug),
+            name: product.title,
+            description: product.description,
+            image: product.image,
+          })),
+        },
+      },
+    ],
+  };
+}
+
 export function getGalleryJsonLd(
   products: { title: string; description: string; image: string; slug: string }[],
 ) {

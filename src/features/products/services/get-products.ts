@@ -50,7 +50,7 @@ const PRODUCTS_CACHE_REVALIDATE_SECONDS = 60 * 60;
 function revalidateCatalog() {
   updateTag(PRODUCTS_CACHE_TAG);
   revalidatePath("/", "layout");
-  revalidatePath("/galeria");
+  revalidatePath("/galeria", "layout");
   revalidatePath("/producto", "layout");
   revalidatePath("/admin/productos");
 }

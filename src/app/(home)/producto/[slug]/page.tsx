@@ -36,7 +36,7 @@ export async function generateMetadata({
 
   const { product } = lookup;
 
-  return sharePageMetadata({
+  const base = sharePageMetadata({
     title: product.title,
     description: product.shortDescription || product.fullDescription,
     path: productHref(product.slug),
@@ -47,6 +47,24 @@ export async function generateMetadata({
       ...product.topics,
     ],
   });
+
+  const prices = [
+    product.price,
+    ...(product.variants ?? []).map((variant) => variant.price),
+    ...(product.packOptions ?? []).map((pack) => pack.price),
+    ...(product.quantityPrices ?? []).map((option) => option.price),
+  ].filter((price): price is number => typeof price === "number" && price > 0);
+
+  return {
+    ...base,
+    // Moneda explícita para los buscadores (el precio visible solo lleva "$").
+    other: prices.length
+      ? {
+          "product:price:amount": String(Math.min(...prices)),
+          "product:price:currency": "ARS",
+        }
+      : undefined,
+  };
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {

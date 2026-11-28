@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { filterCatalogProducts } from "../lib/filter-catalog";
+import { categoryPageHref } from "../lib/category-pages";
 import { galleryHref, parseGalleryCategory } from "../lib/gallery-url";
 import type { Product } from "@/types/product";
 import type { GalleryCategoryId } from "@/types/product";
@@ -74,7 +75,8 @@ export function GalleryContent({ products }: GalleryContentProps) {
     [products, selectedCategory, selectedProduct, selectedTopic],
   );
   function handleCategoryChange(category: GalleryCategoryId) {
-    router.replace(galleryHref({ categoria: category }), { scroll: false });
+    // Cada categoría tiene su propia página indexable.
+    router.push(category === "todos" ? "/galeria" : categoryPageHref(category));
   }
 
   function handleTopicChange(topic: string) {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FeaturedProductCard } from "@/components/home/featured-product-card";
+import { categoryPageHref } from "@/features/products/lib/category-pages";
 import { galleryHref } from "@/features/products/lib/gallery-url";
 import { productHref } from "@/features/products/lib/product-url";
 import { MaterialIcon } from "@/components/ui/material-icon";
@@ -15,7 +16,7 @@ export function FeaturedCategoryGrid({
   products,
   topics,
 }: FeaturedCategoryGridProps) {
-  const categoryHref = galleryHref({ categoria: "souvenirs-y-eventos" });
+  const categoryHref = categoryPageHref("souvenirs-y-eventos");
 
   return (
     <section className="rounded-3xl border border-tertiary/30 bg-surface-container p-3 md:p-lg">
