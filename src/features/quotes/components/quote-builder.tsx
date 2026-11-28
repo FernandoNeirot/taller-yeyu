@@ -18,7 +18,6 @@ import {
 import { QuoteItemsEditor } from "@/features/materials/components/quote-items-editor";
 import { formatEditedAt, formatMoney } from "@/features/materials/lib/format";
 import {
-  emptyQuoteRow,
   itemsToRows,
   rowsToPayload,
   type QuoteItemRow,
@@ -39,7 +38,7 @@ function formatTableDate(date: string) {
 }
 
 function quoteToRows(quote: Quote): QuoteItemRow[] {
-  return quote.items.length === 0 ? [emptyQuoteRow()] : itemsToRows(quote.items);
+  return itemsToRows(quote.items);
 }
 
 export function QuoteBuilder({
@@ -51,7 +50,7 @@ export function QuoteBuilder({
 }) {
   const [name, setName] = useState("");
   const [date, setDate] = useState(getTodayDate);
-  const [rows, setRows] = useState<QuoteItemRow[]>(() => [emptyQuoteRow()]);
+  const [rows, setRows] = useState<QuoteItemRow[]>([]);
   const [units, setUnits] = useState("1");
   const [quotes, setQuotes] = useState(initialQuotes);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -79,7 +78,7 @@ export function QuoteBuilder({
   function resetForm() {
     setName("");
     setDate(getTodayDate());
-    setRows([emptyQuoteRow()]);
+    setRows([]);
     setUnits("1");
     setEditingId(null);
   }
@@ -158,7 +157,7 @@ export function QuoteBuilder({
       setIsOpen(false);
       setName("");
       setDate(getTodayDate());
-      setRows([emptyQuoteRow()]);
+      setRows([]);
       setUnits("1");
       setEditingId(null);
     }
